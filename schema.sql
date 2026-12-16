@@ -35,8 +35,10 @@ CREATE TABLE IF NOT EXISTS bookings (
 );
 
 INSERT INTO services (name, service_type, description, price, options)
-VALUES
-    ('城市雙人房', 'hotel', '適合兩人的舒適住宿空間。', 3500, '早餐、延遲退房'),
-    ('會議室 A', 'meeting_room', '可容納 12 人，適合簡報與小型會議。', 1800, '投影機、白板、茶水'),
-    ('共享攝影棚', 'studio', '提供基本燈具與背景，適合拍攝或工作坊。', 2500, '燈具、背景紙、桌椅')
-ON CONFLICT DO NOTHING;
+SELECT seed.name, seed.service_type, seed.description, seed.price, seed.options
+FROM (VALUES
+    ('城市雙人房', 'hotel', '適合兩人的舒適住宿空間。', 3500::numeric, '早餐、延遲退房'),
+    ('會議室 A', 'meeting_room', '可容納 12 人，適合簡報與小型會議。', 1800::numeric, '投影機、白板、茶水'),
+    ('共享攝影棚', 'studio', '提供基本燈具與背景，適合拍攝或工作坊。', 2500::numeric, '燈具、背景紙、桌椅')
+) AS seed(name, service_type, description, price, options)
+WHERE NOT EXISTS (SELECT 1 FROM services existing WHERE existing.name = seed.name);

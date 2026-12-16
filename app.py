@@ -145,7 +145,12 @@ def get_services():
         return DEMO_SERVICES
     with connect() as db:
         with db.cursor(cursor_factory=extras.RealDictCursor) as cursor:
-            cursor.execute("SELECT service_id, name, service_type, description, price, options FROM services ORDER BY service_id")
+            cursor.execute("""
+                SELECT DISTINCT ON (name)
+                       service_id, name, service_type, description, price, options
+                FROM services
+                ORDER BY name, service_id
+            """)
             return list(cursor.fetchall())
 
 
