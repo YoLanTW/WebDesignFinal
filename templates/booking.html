@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}建立預約{% endblock %}
+{% block content %}
+<h1 class="h3">預約：{{ service.name }}</h1>
+{% if errors %}<div class="alert alert-danger"><ul class="mb-0">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" id="booking-form" class="card card-body mt-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="form-label">姓名</label><input class="form-control mb-3" name="name" value="{{ session.get('user', {}).get('name', '') }}" required>
+    <label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" value="{{ session.get('user', {}).get('email', '') }}" required>
+    <label class="form-label">聯絡方式</label><input class="form-control mb-3" name="contact" value="{{ session.get('user', {}).get('contact', '') }}" required>
+    <label class="form-label">預約日期</label><input class="form-control mb-3" type="date" name="booking_date" required>
+    <div class="row"><div class="col"><label class="form-label">開始時間</label><input class="form-control" type="time" name="start_time" id="start_time" required></div><div class="col"><label class="form-label">結束時間</label><input class="form-control" type="time" name="end_time" id="end_time" required></div></div>
+    <label class="form-label mt-3">自訂選項</label><textarea class="form-control" name="options" rows="3" placeholder="例如：需要投影機、早餐、額外座位"></textarea>
+    <input type="hidden" name="service_id" value="{{ service.service_id }}">
+    <p id="time-error" class="text-danger mt-2" hidden>結束時間必須晚於開始時間。</p>
+    <button class="btn btn-primary mt-3" type="submit">送出預約</button>
+</form>
+{% endblock %}
+{% block scripts %}<script>document.getElementById('booking-form').addEventListener('submit',function(e){const s=document.getElementById('start_time').value;const t=document.getElementById('end_time').value;if(!s||!t||t<=s){e.preventDefault();document.getElementById('time-error').hidden=false;}});</script>{% endblock %}

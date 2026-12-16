@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}登入{% endblock %}
+{% block content %}
+<div class="auth-card card mx-auto"><div class="card-body p-4"><h1 class="h3">使用者登入</h1><p class="text-muted">登入後才能建立預約。</p>{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" required><label class="form-label">密碼</label><input class="form-control mb-3" type="password" name="password" required><button class="btn btn-primary w-100">登入</button></form><p class="small text-center mt-3 mb-0">還沒有帳號？<a href="{{ url_for('register') }}">註冊</a></p></div></div>
+{% endblock %}

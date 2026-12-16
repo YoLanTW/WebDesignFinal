@@ -1,0 +1,16 @@
+body { background: #f7f8fa; color: #20252b; }
+.card { border: 0; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.table { background: #fff; }
+.admin-body { background: #eef1f5; }
+.admin-body main { max-width: 1180px; }
+.admin-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 22px 0 8px; }
+.admin-heading h1 { font-size: 2rem; font-weight: 700; margin: 4px 0 6px; }
+.admin-kicker { color: #687386; font-size: .72rem; font-weight: 700; letter-spacing: .16em; margin: 0; }
+.stat-card { border-radius: 12px; padding: 20px 22px; color: #fff; min-height: 132px; box-shadow: 0 6px 18px rgba(35,44,58,.12); }
+.stat-card span, .stat-card small { display: block; opacity: .85; }
+.stat-card strong { display: block; font-size: 2.2rem; line-height: 1.2; margin: 8px 0 5px; }
+.stat-total { background: #26364a; }.stat-confirmed { background: #237c68; }.stat-completed { background: #4466a3; }.stat-cancelled { background: #b45e5e; }
+.admin-panel { background: #fff; border: 1px solid #dfe4eb; border-radius: 10px; box-shadow: 0 2px 8px rgba(35,44,58,.04); }
+.panel-title { display: flex; justify-content: space-between; align-items: center; padding: 17px 20px; border-bottom: 1px solid #e7ebf0; }.panel-icon { font-size: 1.25rem; margin-right: 9px; }.record-count { color: #778195; font-size: .85rem; }
+.filter-bar { display: flex; gap: 10px; padding: 14px 20px; }.filter-bar .form-select { max-width: 180px; }.search-box { display: flex; align-items: center; border: 1px solid #ced5df; border-radius: 6px; flex: 1; padding: 0 10px; }.search-box span { color: #778195; font-size: 1.3rem; }.search-box input { border: 0; outline: 0; width: 100%; padding: 8px; }.table-panel { overflow: hidden; margin-top: 16px; }.table-panel thead { background: #f6f8fa; color: #687386; font-size: .8rem; }.table-panel th, .table-panel td { padding: 14px 15px; border-color: #e8ecf1; }.booking-id { color: #64748b; font-weight: 700; }.status-badge { display: inline-block; border-radius: 20px; padding: 5px 10px; font-size: .75rem; font-weight: 700; }.status-confirmed { color: #17644f; background: #d9f2ea; }.status-completed { color: #31528f; background: #e0e9fa; }.status-cancelled { color: #8d3d3d; background: #f8dfdf; }.action-form { display: flex; gap: 5px; min-width: 160px; }.empty-row { text-align: center; color: #7b8798; padding: 40px !important; }
+@media (max-width: 768px) { .admin-heading { align-items: start; flex-direction: column; }.filter-bar { flex-direction: column; }.filter-bar .form-select { max-width: none; }.table-panel { font-size: .82rem; } }

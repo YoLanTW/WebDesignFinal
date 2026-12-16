@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}註冊{% endblock %}
+{% block content %}
+<div class="auth-card card mx-auto"><div class="card-body p-4"><h1 class="h3">建立帳號</h1><p class="text-muted">註冊後即可預約服務。</p>{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label class="form-label">姓名</label><input class="form-control mb-3" name="name" required><label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" required><label class="form-label">聯絡方式</label><input class="form-control mb-3" name="contact" required><label class="form-label">密碼（至少 8 個字元）</label><input class="form-control mb-3" type="password" name="password" minlength="8" required><button class="btn btn-primary w-100">註冊</button></form><p class="small text-center mt-3 mb-0">已有帳號？<a href="{{ url_for('login') }}">登入</a></p></div></div>
+{% endblock %}
