@@ -341,7 +341,7 @@ def book(service_id):
             try:
                 booking_id = create_booking(request.form)
                 flash(f"預約成功，訂單編號：{booking_id}", "success")
-                return redirect(url_for("admin"))
+                return redirect(url_for("index"))
             except (ValueError, psycopg2.Error) as error:
                 error_list.append(str(error))
     return render_template("booking.html", service=service, errors=error_list)

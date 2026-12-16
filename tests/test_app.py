@@ -82,7 +82,9 @@ class BookingAppTest(unittest.TestCase):
 
     def test_conflicting_booking_is_rejected(self):
         self.login()
-        self.assertEqual(self.post("/book/1", valid_form()).status_code, 302)
+        response = self.post("/book/1", valid_form())
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.headers["Location"], "/")
         response = self.post("/book/1", valid_form())
         self.assertEqual(response.status_code, 200)
         self.assertIn("已有預約", response.get_data(as_text=True))
